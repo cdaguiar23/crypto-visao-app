@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
-const CoinItem = ({ marketCoin, index }) => {
+const CoinItem = ({ marketCoin }) => {
     const navigation = useNavigation();
 
     const {
@@ -23,7 +23,6 @@ const CoinItem = ({ marketCoin, index }) => {
             style={styles.coinContainer}
             onPress={() => navigation.navigate('Detail', { coinId: id })}
         >
-            <Text style={styles.indexNumber}>{index}</Text>
             <Image
                 source={{ uri: image }}
                 style={{ height: 30, width: 30, marginRight: 10, alignSelf: 'center' }}
@@ -80,14 +79,6 @@ const styles = StyleSheet.create({
     rank: {
         fontWeight: 'bold',
         color: 'white',
-    },
-    indexNumber: {
-        fontSize: 16,
-        fontWeight: 'bold',
-        color: '#585858',
-        marginRight: 10,
-        alignSelf: 'center',
-        minWidth: 20,
     },
 });
 

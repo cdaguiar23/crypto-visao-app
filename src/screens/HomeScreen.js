@@ -31,8 +31,8 @@ const HomeScreen = () => {
                 <FlatList
                     keyExtractor={(item) => item.id}
                     data={coins}
-                    renderItem={({ item, index }) => (
-                        <CoinItem marketCoin={item} index={index + 1} />
+                    renderItem={({ item }) => (
+                        <CoinItem marketCoin={item} />
                     )}
                     refreshing={loading}
                     onRefresh={fetchCoins}
